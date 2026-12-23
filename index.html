@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Expense Tracker</h1>
+            <p>Manage your spending and monthly budget.</p>
+        </div>
+
+        <input type="month" id="month-selector">
+    </header>
+
+    <main class="container">
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Monthly Budget</p>
+                <h2 id="budget-display">₹0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Spending</p>
+                <h2 id="total-spending">₹0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Remaining Budget</p>
+                <h2 id="remaining-budget">₹0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Transactions</p>
+                <h2 id="transaction-count">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Budget -->
+        <section class="panel">
+            <h2>Monthly Budget</h2>
+
+            <div class="budget-controls">
+                <input type="number" id="budget-input"
+                    placeholder="Enter monthly budget">
+                <button id="set-budget-btn">Set Budget</button>
+            </div>
+
+            <div class="progress-bar">
+                <div id="budget-progress"></div>
+            </div>
+
+            <p id="budget-message">Set your monthly budget.</p>
+        </section>
+
+        <!-- Expense Form -->
+        <section class="panel">
+            <h2 id="form-heading">Add Expense</h2>
+
+            <form id="expense-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="expense-title">Expense Title</label>
+                        <input type="text" id="expense-title"
+                            placeholder="e.g. School stationery" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-amount">Amount (₹)</label>
+                        <input type="number" id="expense-amount"
+                            placeholder="Enter amount" min="0.01"
+                            step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-category">Category</label>
+                        <select id="expense-category" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Education">Education</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expense-date">Date</label>
+                        <input type="date" id="expense-date" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="add-expense-btn">
+                        Add Expense
+                    </button>
+
+                    <button type="button" id="cancel-edit-btn"
+                        class="secondary-btn hidden">
+                        Cancel Edit
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Transaction History -->
+        <section class="panel">
+
+            <h2>Transaction History</h2>
+
+            <div class="filter-controls">
+
+                <input type="search" id="search-input"
+                    placeholder="Search expenses...">
+
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Education">Education</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="sort-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="highest">Highest Amount</option>
+                    <option value="lowest">Lowest Amount</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expense-list">
+                        <!-- Render transactions here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="empty-state" class="empty-state">
+                No expenses found.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Expense Tracker | ~ Mishal Singh</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

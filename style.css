@@ -21,6 +21,7 @@ body {
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 .header {
@@ -44,8 +45,12 @@ body {
     margin-top: 8px;
 }
 
+#month-selector {
+    max-width: 100%;
+}
+
 .container {
-    width: 92%;
+    width: min(92%, 1400px);
     max-width: 1400px;
     margin: 25px auto;
     display: grid;
@@ -56,7 +61,7 @@ body {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
 }
 
@@ -65,6 +70,7 @@ body {
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 22px;
+    min-width: 0;
 }
 
 .stat-card p {
@@ -74,6 +80,7 @@ body {
 
 .stat-card h2 {
     font-size: 28px;
+    overflow-wrap: anywhere;
 }
 
 #total-spending {
@@ -131,13 +138,21 @@ button {
     background: var(--primary);
     color: #0f172a;
     padding: 12px 20px;
+    min-height: 44px;
     font-weight: bold;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s, transform 0.2s;
 }
 
 button:hover {
     opacity: 0.85;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.35);
+    outline-offset: 2px;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -173,8 +188,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     transition: width 0.3s;
 }
 
-#budget-message,
-.muted {
+#budget-message {
     color: var(--muted);
 }
 
@@ -219,6 +233,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 #search-input {
     flex: 1;
+}
+
+#search-input,
+.filter-controls select {
+    min-height: 44px;
 }
 
 /* Transaction Table */
@@ -288,7 +307,11 @@ footer {
 
 @media (max-width: 900px) {
     .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -297,14 +320,21 @@ footer {
 @media (max-width: 600px) {
     .header {
         padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .header h1 {
         font-size: 24px;
     }
 
+    #month-selector {
+        width: 100%;
+    }
+
     .container {
         width: 94%;
+        margin: 15px auto;
         gap: 15px;
     }
 
@@ -328,11 +358,114 @@ footer {
         flex-direction: column;
     }
 
+    .filter-controls input,
+    .filter-controls select {
+        width: 100%;
+    }
+
     .budget-controls {
         flex-direction: column;
     }
 
     .form-actions {
         flex-wrap: wrap;
+    }
+
+    .form-actions button,
+    .budget-controls button {
+        width: 100%;
+    }
+
+    .table-wrapper {
+        overflow-x: visible;
+    }
+
+    table,
+    tbody {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        display: block;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-height: 42px;
+        padding: 8px 0;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+        white-space: normal;
+    }
+
+    tbody td:last-child {
+        border-bottom: none;
+    }
+
+    tbody td::before {
+        flex: 0 0 auto;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: left;
+    }
+
+    tbody td:nth-child(1)::before { content: "#"; }
+    tbody td:nth-child(2)::before { content: "Title"; }
+    tbody td:nth-child(3)::before { content: "Category"; }
+    tbody td:nth-child(4)::before { content: "Amount"; }
+    tbody td:nth-child(5)::before { content: "Date"; }
+    tbody td:nth-child(6)::before { content: "Actions"; }
+
+    tbody td:last-child {
+        justify-content: flex-end;
+    }
+
+    tbody td:last-child::before {
+        margin-right: auto;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container,
+    .header {
+        width: 100%;
+    }
+
+    .header,
+    .panel,
+    .stat-card {
+        border-radius: 0;
+    }
+
+    .panel {
+        border-left: none;
+        border-right: none;
+    }
+
+    .form-actions {
+        flex-direction: column;
     }
 }

@@ -1,12 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <!-- Core metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker</title>
+    <meta name="description" content="Track your daily expenses, manage your monthly budget, and filter transactions with Expense Tracker.">
+    <meta name="keywords" content="Expense Tracker, budget planner, personal finance, student expense manager">
+    <meta name="author" content="Mishal Singh">
+    <meta name="robots" content="index, follow">
+
+    <!-- Browser appearance -->
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Open Graph sharing metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Expense Tracker">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="Expense Tracker | Mishal Singh">
+    <meta property="og:description" content="Track your daily expenses, set a budget, and monitor spending in real time.">
+
+    <!-- Twitter / X sharing metadata -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Expense Tracker | Mishal Singh">
+    <meta name="twitter:description" content="Track your daily expenses, set a budget, and monitor spending in real time.">
+
+    <title>Expense Tracker | Mishal Singh</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
     <header class="header">
@@ -19,7 +43,7 @@
     <main class="container">
 
         <!-- Statistics -->
-        <section class="stats-grid">
+        <section class="stats-grid" aria-label="Budget summary">
 
             <div class="stat-card">
                 <p>Total Budget</p>
@@ -44,24 +68,30 @@
         </section>
 
         <!-- Budget -->
-        <section class="panel">
-            <h2>Total Budget</h2>
+        <section class="panel" aria-labelledby="budget-heading">
+            <h2 id="budget-heading">Total Budget</h2>
 
             <div class="budget-controls">
-                <input type="number" id="budget-input"
-                    placeholder="Enter budget">
-                <button id="set-budget-btn">Set Budget</button>
+                <input
+                    type="number"
+                    id="budget-input"
+                    placeholder="Enter budget"
+                    min="1"
+                    step="0.01"
+                    aria-label="Enter total budget amount"
+                >
+                <button type="button" id="set-budget-btn">Set Budget</button>
             </div>
 
-            <div class="progress-bar">
+            <div class="progress-bar" role="progressbar" aria-label="Budget usage" aria-valuemin="0" aria-valuemax="100">
                 <div id="budget-progress"></div>
             </div>
 
-            <p id="budget-message">Set your budget.</p>
+            <p id="budget-message" role="status" aria-live="polite">Set your budget.</p>
         </section>
 
         <!-- Expense Form -->
-        <section class="panel" id="main-panel">
+        <section class="panel" id="main-panel" aria-labelledby="form-heading">
             <h2 id="form-heading">Add Expense</h2>
 
             <form id="expense-form">
@@ -70,21 +100,30 @@
 
                     <div class="form-group">
                         <label for="expense-title">Expense Title</label>
-                        <input type="text" id="expense-title"
-                            placeholder="e.g. School stationery" required>
+                        <input
+                            type="text"
+                            id="expense-title"
+                            placeholder="e.g. School stationery"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
                         <label for="expense-amount">Amount (₹)</label>
-                        <input type="number" id="expense-amount"
-                            placeholder="Enter amount" min="0.01"
-                            step="0.01" required>
+                        <input
+                            type="number"
+                            id="expense-amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
                     </div>
 
                     <div class="form-group">
                         <label for="expense-category">Category</label>
                         <select id="expense-category" required>
-                            <option value="">Select category</option>
+                            <option value="" disabled selected>Select category</option>
                             <option value="Food">Food</option>
                             <option value="Education">Education</option>
                             <option value="Transport">Transport</option>
@@ -106,8 +145,7 @@
                         Add Expense
                     </button>
 
-                    <button type="button" id="cancel-edit-btn"
-                        class="secondary-btn hidden">
+                    <button type="button" id="cancel-edit-btn" class="secondary-btn hidden">
                         Cancel Edit
                     </button>
                 </div>
@@ -116,16 +154,20 @@
         </section>
 
         <!-- Transaction History -->
-        <section class="panel">
+        <section class="panel" aria-labelledby="history-heading">
 
-            <h2>Transaction History</h2>
+            <h2 id="history-heading">Transaction History</h2>
 
             <div class="filter-controls">
 
-                <input type="search" id="search-input"
-                    placeholder="Search expenses...">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search expenses..."
+                    aria-label="Search expenses"
+                >
 
-                <select id="category-filter">
+                <select id="category-filter" aria-label="Filter expenses by category">
                     <option value="all">All Categories</option>
                     <option value="Food">Food</option>
                     <option value="Education">Education</option>
@@ -135,7 +177,7 @@
                     <option value="Other">Other</option>
                 </select>
 
-                <select id="sort-select">
+                <select id="sort-select" aria-label="Sort expenses">
                     <option value="newest">Newest First</option>
                     <option value="oldest">Oldest First</option>
                     <option value="highest">Highest Amount</option>
@@ -175,6 +217,5 @@
         <p>Expense Tracker | ~ Mishal Singh</p>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>

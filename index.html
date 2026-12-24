@@ -12,10 +12,8 @@
     <header class="header">
         <div>
             <h1>Expense Tracker</h1>
-            <p>Manage your spending and monthly budget.</p>
+            <p>Manage your expenses and budget.</p>
         </div>
-
-        <input type="month" id="month-selector">
     </header>
 
     <main class="container">
@@ -24,7 +22,7 @@
         <section class="stats-grid">
 
             <div class="stat-card">
-                <p>Monthly Budget</p>
+                <p>Total Budget</p>
                 <h2 id="budget-display">₹0</h2>
             </div>
 
@@ -47,11 +45,11 @@
 
         <!-- Budget -->
         <section class="panel">
-            <h2>Monthly Budget</h2>
+            <h2>Total Budget</h2>
 
             <div class="budget-controls">
                 <input type="number" id="budget-input"
-                    placeholder="Enter monthly budget">
+                    placeholder="Enter budget">
                 <button id="set-budget-btn">Set Budget</button>
             </div>
 
@@ -59,11 +57,11 @@
                 <div id="budget-progress"></div>
             </div>
 
-            <p id="budget-message">Set your monthly budget.</p>
+            <p id="budget-message">Set your budget.</p>
         </section>
 
         <!-- Expense Form -->
-        <section class="panel">
+        <section class="panel" id="main-panel">
             <h2 id="form-heading">Add Expense</h2>
 
             <form id="expense-form">

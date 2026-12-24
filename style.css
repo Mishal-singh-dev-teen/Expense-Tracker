@@ -22,6 +22,7 @@ body {
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
 }
 
 .header {
@@ -43,10 +44,6 @@ body {
 .header p {
     color: var(--muted);
     margin-top: 8px;
-}
-
-#month-selector {
-    max-width: 100%;
 }
 
 .container {
@@ -296,6 +293,35 @@ th {
     display: none;
 }
 
+.highlight {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(720px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+body:has(.highlight)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+body:has(.highlight) .header,
+body:has(.highlight) .stats-grid,
+body:has(.highlight) .container > .panel:not(.highlight),
+body:has(.highlight) footer {
+    filter: blur(6px);
+}
+
 footer {
     text-align: center;
     padding: 20px;
@@ -326,10 +352,6 @@ footer {
 
     .header h1 {
         font-size: 24px;
-    }
-
-    #month-selector {
-        width: 100%;
     }
 
     .container {

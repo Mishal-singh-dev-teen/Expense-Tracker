@@ -133,7 +133,7 @@ const editExpense = (id) => {
         behavior: "smooth",
         block: "center"
     });
-    document.querySelector('#main-panel').classList.toggle('highlight');
+    document.querySelector('#main-panel').classList.add('highlight');
 
     let expense = expenses.find(exp => exp.expenseId === id);
 
@@ -157,7 +157,7 @@ const updatestats = () => {
     budgetDisplay.textContent = monthlyBudget;
 
     let expenseDone = [];
-    let totalExpD = 0;
+    totalExpD = 0
 
     expenses.forEach((exp) => {
         expenseDone.push(exp.amount);
@@ -180,8 +180,20 @@ const updatestats = () => {
     if (monthlyBudget > 0) {
         let progress = (totalExpD / monthlyBudget) * 100;
         budgetProgress.style.width = `${Math.min(progress, 100)}%`;
+
+        if (progress < 85) {
+            budgetMessage.textContent = 'You are within your budget.';
+        }
+        else if (progress < 100) {
+            budgetMessage.textContent = 'You are approaching your budget limit.';
+        }
+        else {
+            budgetMessage.textContent = 'You have exhausted your budget.';
+        }
+
     } else {
         budgetProgress.style.width = "0%";
+        budgetMessage.textContent = 'Set your budget.';
     }
 
 };
@@ -248,9 +260,16 @@ const renderExpense = () => {
 // =====================================
 
 const addExpense = (expense) => {
+    let currentDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    let selectedDate = expense.date;
+
+    if (selectedDate > currentDate) {
+        alert("Future expenses are not allowed.");
+        return;
+    }
+
     if (editingExpenseId === null) {
-        let currentDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-        let selectedDate = expense.date;
+
 
         if (
             expense.title !== "" &&
@@ -264,17 +283,18 @@ const addExpense = (expense) => {
 
             renderExpense();
             updatestats();
-            document.getElementById(`expense-${expense.expenseId}`).scrollIntoView({
+            document.getElementById(`expense-${expense.expenseId}`)?.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
             expenseForm.reset();
         }
+
     }
 
+
+
     else {
-        let currentDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-        let selectedDate = expense.date;
 
         if (
             expense.title !== "" &&
@@ -300,7 +320,7 @@ const addExpense = (expense) => {
             renderExpense();
             updatestats();
 
-            document.getElementById(`expense-${editingExpenseId}`).scrollIntoView({
+            document.getElementById(`expense-${editingExpenseId}`)?.scrollIntoView({
                 behavior: "smooth",
                 block: "center"
             });
@@ -312,7 +332,7 @@ const addExpense = (expense) => {
             addExpenseBtn.textContent = "Add Expense";
             cancelEditBtn.classList.add("hidden");
 
-            document.querySelector('#main-panel').classList.toggle('highlight');
+            document.querySelector('#main-panel').classList.remove('highlight');
         }
     }
 };
@@ -343,7 +363,7 @@ expenseForm.addEventListener("submit", (e) => {
                 alert('The Expense is invalid , As it is out of Budget');
                 return;
             }
-            else{
+            else {
                 addExpense(expense);
             }
         }
@@ -367,7 +387,7 @@ expenseForm.addEventListener("submit", (e) => {
 
 cancelEditBtn.addEventListener('click', () => {
     expenseForm.reset();
-    document.getElementById(`expense-${editingExpenseId}`).scrollIntoView({
+    document.getElementById(`expense-${editingExpenseId}`)?.scrollIntoView({
         behavior: "smooth",
         block: "center"
     });
@@ -375,7 +395,7 @@ cancelEditBtn.addEventListener('click', () => {
     formHeading.textContent = "Add Expense";
     addExpenseBtn.textContent = "Add Expense";
     cancelEditBtn.classList.add("hidden");
-    document.querySelector('#main-panel').classList.toggle('highlight');
+    document.querySelector('#main-panel').classList.remove('highlight');
 });
 
 // =====================================
@@ -401,7 +421,7 @@ sortSelect.addEventListener("change", () => {
 });
 
 setBudgetBtn.addEventListener('click', () => {
-    if (budgetInput.value !== '') {
+    if (budgetInput.value !== '' && Number(budgetInput.value) > 0 && totalExpD <= Number(budgetInput.value)) {
         monthlyBudget = Number(budgetInput.value);
         localStorage.setItem("budget", JSON.stringify(monthlyBudget));
         updatestats();

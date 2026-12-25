@@ -59,6 +59,13 @@ let activeCategory = "all";
 let searchQuery = "";
 let sortOrder = "newest";
 const today = new Date();
+const currencyFormat = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: 'INR'
+});
+const formatCurrency = (amt) => {
+    return currencyFormat.format(amt);
+};
 
 
 // =====================================
@@ -154,7 +161,7 @@ const editExpense = (id) => {
 
 const updatestats = () => {
 
-    budgetDisplay.textContent = monthlyBudget;
+    budgetDisplay.textContent = formatCurrency(monthlyBudget);
 
     let expenseDone = [];
     totalExpD = 0
@@ -173,8 +180,8 @@ const updatestats = () => {
 
     budgetLeft = monthlyBudget - totalExpD;
 
-    totalSpending.textContent = totalExpD;
-    remainingBudget.textContent = budgetLeft;
+    totalSpending.textContent = formatCurrency(totalExpD);
+    remainingBudget.textContent = formatCurrency(budgetLeft);
     transactionCount.textContent = expenses.length;
 
     if (monthlyBudget > 0) {
@@ -213,10 +220,10 @@ const renderExpense = () => {
 
     filteredExpenses.forEach((expense, index) => {
         let expenseHtml = `
-            <td>${index + 1}</td>
+            <td>${String(index + 1).padStart(2, "0")}</td>
             <td class="expense-title"></td>
             <td><span class="category-badge">${expense.category}</span></td>
-            <td>${expense.amount}</td>
+            <td>${formatCurrency(expense.amount)}</td>
             <td>${expense.date}</td>
             <td>
                 <button class="edit-btn">Edit</button>
@@ -428,7 +435,7 @@ setBudgetBtn.addEventListener('click', () => {
         budgetInput.value = '';
     }
     else {
-        alert('You have to give a value for budget')
+        alert('Enter a positive budget that is at least your total expenses.')
     }
 });
 
@@ -450,3 +457,16 @@ document.querySelector('.panel').addEventListener('keydown', (e) => {
 
 renderExpense();
 updatestats();
+
+// Day / night theme
+const themeModeButton = document.getElementById("theme-toggle");
+function setThemeMode(mode) {
+    document.documentElement.dataset.theme = mode;
+    themeModeButton.textContent = mode === "night" ? "\u2600" : "\u263e";
+    themeModeButton.setAttribute("aria-label", mode === "night" ? "Switch to day mode" : "Switch to night mode");
+    themeModeButton.title = themeModeButton.getAttribute("aria-label");
+    
+    localStorage.setItem("themeMode", mode);
+}
+setThemeMode(localStorage.getItem("themeMode") === "night" ? "night" : "day");
+themeModeButton.addEventListener("click", () => setThemeMode(document.documentElement.dataset.theme === "night" ? "day" : "night"));
